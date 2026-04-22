@@ -4,6 +4,7 @@ import java.util.Date;
 
 public class Prestamo {
 
+    private int id;
     private int idUsuario;
     private int idEquipo;
     private Date date;
@@ -12,7 +13,8 @@ public class Prestamo {
 
     }
 
-    public Prestamo(int idUsuario, int idEquipo, Date date) {
+    public Prestamo(int id, int idUsuario, int idEquipo, Date date) {
+        this.id = id;
         this.idUsuario = idUsuario;
         this.idEquipo = idEquipo;
         this.date = date;
@@ -40,5 +42,13 @@ public class Prestamo {
 
     public void setDate(Date date) {
         this.date = date;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 }
