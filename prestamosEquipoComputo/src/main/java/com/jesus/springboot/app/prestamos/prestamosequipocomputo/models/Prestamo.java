@@ -1,0 +1,44 @@
+package com.jesus.springboot.app.prestamos.prestamosequipocomputo.models;
+
+import java.util.Date;
+
+public class Prestamo {
+
+    private int idUsuario;
+    private int idEquipo;
+    private Date date;
+
+    public Prestamo(){
+
+    }
+
+    public Prestamo(int idUsuario, int idEquipo, Date date) {
+        this.idUsuario = idUsuario;
+        this.idEquipo = idEquipo;
+        this.date = date;
+    }
+
+    public int getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(int idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+
+    public int getIdEquipo() {
+        return idEquipo;
+    }
+
+    public void setIdEquipo(int idEquipo) {
+        this.idEquipo = idEquipo;
+    }
+
+    public Date getDate() {
+        return date;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
+    }
+}
