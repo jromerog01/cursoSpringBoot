@@ -1,5 +1,7 @@
 package com.jesus.springboot.app.prestamos.prestamosequipocomputo;
 
+import com.jesus.springboot.app.prestamos.prestamosequipocomputo.models.Equipo;
+import com.jesus.springboot.app.prestamos.prestamosequipocomputo.models.Prestamo;
 import com.jesus.springboot.app.prestamos.prestamosequipocomputo.models.Usuario;
 import com.jesus.springboot.app.prestamos.prestamosequipocomputo.repositories.*;
 import org.springframework.context.annotation.Bean;
@@ -26,7 +28,7 @@ public class AppConfig {
     @Bean
     @SessionScope
     public PrestamoRepository getPrestamoRepository(){
-        return new ImplPrestamoRepository();
+        return new ImplPrestamoRepositoryJson();
     }
 
 
@@ -34,6 +36,19 @@ public class AppConfig {
     @SessionScope
     public ArrayList<Usuario> getUsuarios(){
         return getUsuarioRepository().findAll();
+    }
+
+
+    @Bean
+    @SessionScope
+    public ArrayList<Equipo> getEquipos(){
+        return getEquipoRepository().findAll();
+    }
+
+    @Bean
+    @SessionScope
+    public ArrayList<Prestamo> getPrestamos(){
+        return getPrestamoRepository().findAll();
     }
 
 

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "idUsuario": 1,
+    "idEquipo": 1,
+    "date": "2026-04-01"
+  },
+  {
+    "id": 2,
+    "idUsuario": 2,
+    "idEquipo": 2,
+    "date": "2026-04-02"
+  },
+  {
+    "id": 3,
+    "idUsuario": 3,
+    "idEquipo": 3,
+    "date": "2026-04-03"
+  },
+  {
+    "id": 4,
+    "idUsuario": 4,
+    "idEquipo": 4,
+    "date": "2026-04-04"
+  },
+  {
+    "id": 5,
+    "idUsuario": 5,
+    "idEquipo": 5,
+    "date": "2026-04-05"
+  },
+  {
+    "id": 6,
+    "idUsuario": 1,
+    "idEquipo": 2,
+    "date": "2026-04-06"
+  },
+  {
+    "id": 7,
+    "idUsuario": 2,
+    "idEquipo": 3,
+    "date": "2026-04-07"
+  },
+  {
+    "id": 8,
+    "idUsuario": 3,
+    "idEquipo": 4,
+    "date": "2026-04-08"
+  },
+  {
+    "id": 9,
+    "idUsuario": 4,
+    "idEquipo": 5,
+    "date": "2026-04-09"
+  },
+  {
+    "id": 10,
+    "idUsuario": 5,
+    "idEquipo": 1,
+    "date": "2026-04-10"
+  },
+  {
+    "id": 11,
+    "idUsuario": 1,
+    "idEquipo": 3,
+    "date": "2026-04-11"
+  },
+  {
+    "id": 12,
+    "idUsuario": 2,
+    "idEquipo": 4,
+    "date": "2026-04-12"
+  },
+  {
+    "id": 13,
+    "idUsuario": 3,
+    "idEquipo": 5,
+    "date": "2026-04-13"
+  },
+  {
+    "id": 14,
+    "idUsuario": 4,
+    "idEquipo": 1,
+    "date": "2026-04-14"
+  },
+  {
+    "id": 15,
+    "idUsuario": 5,
+    "idEquipo": 2,
+    "date": "2026-04-15"
+  }
+]

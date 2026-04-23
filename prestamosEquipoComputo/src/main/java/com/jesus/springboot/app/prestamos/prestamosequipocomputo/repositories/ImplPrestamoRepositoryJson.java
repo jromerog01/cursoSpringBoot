@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class ImplPrestamoRepository implements  PrestamoRepository{
+public class ImplPrestamoRepositoryJson implements  PrestamoRepository{
 
     private ArrayList<Prestamo> prestamos;
 
@@ -38,5 +38,11 @@ public class ImplPrestamoRepository implements  PrestamoRepository{
         }
 
         throw new IllegalArgumentException();
+    }
+
+    @Override
+    public Prestamo addPrestamo(Prestamo prestamo) {
+        prestamos.add(prestamo);
+        return prestamo;
     }
 }

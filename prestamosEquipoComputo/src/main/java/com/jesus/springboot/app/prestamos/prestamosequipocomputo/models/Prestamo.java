@@ -2,7 +2,7 @@ package com.jesus.springboot.app.prestamos.prestamosequipocomputo.models;
 
 import java.util.Date;
 
-public class Prestamo {
+public class Prestamo implements Cloneable{
 
     private int id;
     private int idUsuario;
@@ -50,5 +50,10 @@ public class Prestamo {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        return new Prestamo(id, idUsuario, idEquipo, date);
     }
 }
