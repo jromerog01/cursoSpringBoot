@@ -27,6 +27,11 @@ public class ImplUsuarioService implements UsuarioService {
     }
 
     @Override
+    public Usuario findByNombre(String nombre) {
+        return repository.findByNombre(nombre);
+    }
+
+    @Override
     public Usuario createUsuario(Usuario usuario) {
         return repository.createUsuario(usuario);
     }

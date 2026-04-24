@@ -22,15 +22,39 @@ public class PrestamoController {
         return service.findAll();
     }
 
-    @PostMapping("/post")
-    public Prestamo addPrestamo(@RequestBody Prestamo prestamo){
-        return service.addPrestamo(prestamo);
+    @GetMapping("/findById/{id}")
+    public PrestamoDTO findById(@PathVariable int id){
+        return service.findById(id);
+    }
+
+
+    @GetMapping("/activos")
+    public ArrayList<PrestamoDTO> findPrestamosActivos(){
+        service.mapPrestamos();
+        return service.findPrestamosActivos();
+    }
+
+    @GetMapping("/findByUsuario/{id}")
+    public ArrayList<PrestamoDTO> findByUsuario(@PathVariable int id){
+        return service.findByIdUsuario(id);
     }
 
     @GetMapping("/raw")
     public ArrayList<Prestamo> getRaw(){
         return service.getPrestamos();
     }
+
+    @PutMapping("/devolver/{idUsuario}/{idEquipo}")
+    public ArrayList<PrestamoDTO> devolverPrestamo(@PathVariable int idUsuario, @PathVariable int idEquipo){
+        return service.devolverPrestamo(idUsuario, idEquipo);
+    }
+
+
+    @PostMapping("/post")
+    public Prestamo addPrestamo(@RequestBody Prestamo prestamo){
+        return service.addPrestamo(prestamo);
+    }
+
 
 
 

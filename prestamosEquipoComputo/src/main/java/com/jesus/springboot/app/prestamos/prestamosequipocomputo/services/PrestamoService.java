@@ -7,8 +7,9 @@ import java.util.ArrayList;
 
 public interface PrestamoService {
     public ArrayList<PrestamoDTO> findAll();
-    public Prestamo findById(int id);
+    public PrestamoDTO findById(int id);
     public Prestamo addPrestamo(Prestamo prestamo);
+    public ArrayList<PrestamoDTO> findPrestamosActivos();
+    public ArrayList<PrestamoDTO> devolverPrestamo(int idUsuario, int idEquipo);
 
-
-}
+    }

@@ -27,6 +27,11 @@ public class UsuarioController {
         return service.findById(id);
     }
 
+    @GetMapping("/findByNombre/{nombre}")
+    public Usuario findByNombre(@PathVariable String nombre){
+        return service.findByNombre(nombre);
+    }
+
     @PostMapping("/post")
     public Usuario createUsuario(@RequestBody Usuario usuario){
         return service.createUsuario(usuario);

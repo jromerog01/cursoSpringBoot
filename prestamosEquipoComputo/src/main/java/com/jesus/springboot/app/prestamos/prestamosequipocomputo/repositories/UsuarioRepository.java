@@ -8,6 +8,7 @@ public interface UsuarioRepository {
 
     public ArrayList<Usuario> findAll();
     public Usuario findById(int id);
+    public Usuario findByNombre(String nombre);
     public Usuario createUsuario(Usuario usuario);
 
 

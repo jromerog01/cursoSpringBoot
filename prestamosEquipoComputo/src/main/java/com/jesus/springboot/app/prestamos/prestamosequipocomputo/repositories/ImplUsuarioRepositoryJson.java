@@ -1,5 +1,6 @@
 package com.jesus.springboot.app.prestamos.prestamosequipocomputo.repositories;
 
+import com.jesus.springboot.app.prestamos.prestamosequipocomputo.exceptions.IdUsusarioInvalidoException;
 import com.jesus.springboot.app.prestamos.prestamosequipocomputo.models.Usuario;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
@@ -35,8 +36,17 @@ public class ImplUsuarioRepositoryJson implements UsuarioRepository {
                 return u;
             }
         }
-        // Crear exceptionHandler en el futuro
-        throw new IllegalArgumentException();
+        throw new IdUsusarioInvalidoException("No existe, desde repositorio");
+    }
+
+    @Override
+    public Usuario findByNombre(String nombre) {
+        for (Usuario u : usuarios){
+            if (u.getNombre().toLowerCase().contains(nombre.toLowerCase())){
+                return u;
+            }
+        }
+        throw new IdUsusarioInvalidoException("No existe, desde repositorio");
     }
 
     @Override
