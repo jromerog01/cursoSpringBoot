@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.actuate.management.ThreadDumpEndpoint;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
-import org.springframework.web.context.annotation.RequestScope;
 import org.springframework.web.context.annotation.SessionScope;
 
 import java.util.ArrayList;
@@ -129,14 +128,20 @@ public class ImplPrestamoService implements PrestamoService {
 
         // Checar si el usuario si cuenta con el prestamo del id del equipo que quiere devolver
         if (usuarioIndexes.contains(idUsuario) && equipoIndexes.contains(idEquipo)){
-            if (findByIdUsuario(idUsuario))
+            ArrayList<PrestamoMapper> prestamos = getPrestamosByUsuario(idUsuario);
 
+            for (PrestamoMapper pm : prestamos){
+                if (pm.getEquipo().getId() == idEquipo){
+                    pm.getEquipo().setEstado(true);
+                    System.out.println(prestamosMapped.remove(pm));
+                    return getPrestamosByUsuarioDTO(prestamos);
+                }
+            }
 
+            throw new IllegalArgumentException("Tu usuario no tenia ese prestamo");
         }
 
-
-
-        return null;
+        throw new IllegalArgumentException("Tu usuario o tu equipo son invalidos");
     }
 
     public void mapPrestamos() {
@@ -212,6 +217,10 @@ public class ImplPrestamoService implements PrestamoService {
                 prestamosUsuario.add(pm);
             }
         }
+
+       // return new ArrayList<>(prestamosMapped.stream().filter(x -> x.getUsuario().getId() == id).toList());
+
+
         return prestamosUsuario;
     }
 
