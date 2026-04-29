@@ -62,16 +62,15 @@ public class ImplPrestamoService implements PrestamoService {
             }
         }
 
-        PrestamoMapper pm = prestamosMapped.get(id);
+        if (pm == null) throw new IdPrestamoInvalidoException("tu id no existe");
 
-        PrestamoDTO prestamoDTO = new PrestamoDTO(
+
+        return new PrestamoDTO(
                 pm.getId(),
                 pm.getUsuario().getNombre(),
                 pm.getEquipo().getNombre(),
                 pm.getDate()
         );
-
-        return prestamoDTO;
     }
 
 
