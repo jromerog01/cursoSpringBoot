@@ -11,5 +11,9 @@ public interface PrestamoService {
     public Prestamo addPrestamo(Prestamo prestamo);
     public ArrayList<PrestamoDTO> findPrestamosActivos();
     public ArrayList<PrestamoDTO> devolverPrestamo(int idUsuario, int idEquipo);
+    public void mapPrestamos();
+    public ArrayList<PrestamoDTO> findByIdUsuario(int idUsuario);
+    public ArrayList<Prestamo> getPrestamos();
+
 
     }

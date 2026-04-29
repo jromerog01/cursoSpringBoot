@@ -83,11 +83,11 @@ public class ImplPrestamoService implements PrestamoService {
         return getPrestamosActivosDTO();
     }
 
-    public ArrayList<PrestamoDTO> findByIdUsuario(int id){
+    public ArrayList<PrestamoDTO> findByIdUsuario(int idUsuario){
         ArrayList<Integer> usuariosIndex = getUsuariosIndex();
 
-        if (usuariosIndex.contains(id)){
-            return getPrestamosByUsuarioDTO(getPrestamosByUsuario(id));
+        if (usuariosIndex.contains(idUsuario)){
+            return getPrestamosByUsuarioDTO(getPrestamosByUsuario(idUsuario));
         }
         throw new IdUsusarioInvalidoException("El id del usuario es invalido, no existe usuario con ese id");
     }
@@ -141,10 +141,10 @@ public class ImplPrestamoService implements PrestamoService {
                 }
             }
 
-            throw new IllegalArgumentException("Tu usuario no tenia ese prestamo");
+            throw new IdPrestamoInvalidoException("Tu usuario no tenia ese prestamo");
         }
 
-        throw new IllegalArgumentException("Tu usuario o tu equipo son invalidos");
+        throw new IdUsusarioInvalidoException("Tu usuario o tu equipo son invalidos");
     }
 
     public void mapPrestamos() {

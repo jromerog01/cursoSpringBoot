@@ -14,15 +14,15 @@ import java.util.ArrayList;
 public class PrestamoController {
 
     @Autowired
-    private ImplPrestamoService service;
+    private PrestamoService service;
 
-    @GetMapping("/findAll")
+    @GetMapping
     public ArrayList<PrestamoDTO> findAll(){
         service.mapPrestamos();
         return service.findAll();
     }
 
-    @GetMapping("/findById/{id}")
+    @GetMapping("/{id}")
     public PrestamoDTO findById(@PathVariable int id){
         return service.findById(id);
     }
@@ -34,9 +34,9 @@ public class PrestamoController {
         return service.findPrestamosActivos();
     }
 
-    @GetMapping("/findByUsuario/{id}")
-    public ArrayList<PrestamoDTO> findByUsuario(@PathVariable int id){
-        return service.findByIdUsuario(id);
+    @GetMapping("/usuario/{idUsuario}")
+    public ArrayList<PrestamoDTO> findByUsuario(@PathVariable int idUsuario){
+        return service.findByIdUsuario(idUsuario);
     }
 
     @GetMapping("/raw")
@@ -44,13 +44,13 @@ public class PrestamoController {
         return service.getPrestamos();
     }
 
-    @PutMapping("/devolver/{idUsuario}/{idEquipo}")
-    public ArrayList<PrestamoDTO> devolverPrestamo(@PathVariable int idUsuario, @PathVariable int idEquipo){
+    @PatchMapping("/devolver")
+    public ArrayList<PrestamoDTO> devolverPrestamo(@RequestParam int idUsuario, @RequestParam int idEquipo){
         return service.devolverPrestamo(idUsuario, idEquipo);
     }
 
 
-    @PostMapping("/post")
+    @PostMapping
     public Prestamo addPrestamo(@RequestBody Prestamo prestamo){
         return service.addPrestamo(prestamo);
     }

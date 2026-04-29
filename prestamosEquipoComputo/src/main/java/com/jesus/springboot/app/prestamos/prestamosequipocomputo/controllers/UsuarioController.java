@@ -17,22 +17,22 @@ public class UsuarioController {
     private UsuarioService service;
 
 
-    @GetMapping("/findAll")
+    @GetMapping
     public ArrayList<Usuario> findAll(){
         return service.findAll();
     }
 
-    @GetMapping("/findById/{id}")
+    @GetMapping("/{id}")
     public Usuario findById(@PathVariable int id){
         return service.findById(id);
     }
 
-    @GetMapping("/findByNombre/{nombre}")
-    public Usuario findByNombre(@PathVariable String nombre){
+    @GetMapping("/buscar")
+    public Usuario findByNombre(@RequestParam String nombre){
         return service.findByNombre(nombre);
     }
 
-    @PostMapping("/post")
+    @PostMapping
     public Usuario createUsuario(@RequestBody Usuario usuario){
         return service.createUsuario(usuario);
     }

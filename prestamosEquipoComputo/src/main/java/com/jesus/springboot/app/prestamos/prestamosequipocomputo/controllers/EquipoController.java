@@ -14,34 +14,34 @@ public class EquipoController {
     @Autowired
     private EquipoService service;
 
-    @GetMapping("/findAll")
+    @GetMapping
     public ArrayList<Equipo> findAll(){
         return service.findAll();
     }
 
-    @GetMapping("/findById/{id}")
+    @GetMapping("/{id}")
     public Equipo findById(@PathVariable int id){
         return service.findById(id);
     }
 
-    @PostMapping("/post")
+    @PostMapping
     public Equipo createEquipo(@RequestBody Equipo equipo){
         return service.createEquipo(equipo);
     }
 
-    @GetMapping("/estado/{estado}")
-    public ArrayList<Equipo> filterByEstado(@PathVariable boolean estado){
+    @GetMapping("/estado")
+    public ArrayList<Equipo> filterByEstado(@RequestParam boolean estado){
 
         return service.filterByEstado(estado);
     }
 
-    @GetMapping("/categoria/{categoria}")
-    public ArrayList<Equipo> filterByCategoria(@PathVariable String categoria){
+    @GetMapping("/categoria")
+    public ArrayList<Equipo> filterByCategoria(@RequestParam String categoria){
         return service.filterByCategoria(categoria);
     }
 
-    @PutMapping("/update/{id}/{nuevoNombre}")
-    public Equipo updateNombre(@PathVariable int id, @PathVariable @RequestBody String nuevoNombre){
+    @PatchMapping("/{id}/nombre")
+    public Equipo updateNombre(@PathVariable int id, @RequestBody String nuevoNombre){
         return service.updateNombre(id, nuevoNombre);
     }
 
