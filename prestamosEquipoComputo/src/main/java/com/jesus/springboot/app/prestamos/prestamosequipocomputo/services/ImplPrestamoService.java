@@ -54,8 +54,12 @@ public class ImplPrestamoService implements PrestamoService {
     @Override
     public PrestamoDTO findById(int id) {
 
-        if ( !(getPrestamosIndex().contains(id)) ) {
-            throw new IdPrestamoInvalidoException("No es valido tu id UnU, no existe");
+        PrestamoMapper pm = null;
+        for (PrestamoMapper p : prestamosMapped){
+            if (p.getId() == id){
+                pm = p;
+                break;
+            }
         }
 
         PrestamoMapper pm = prestamosMapped.get(id);
