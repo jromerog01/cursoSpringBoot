@@ -1,0 +1,46 @@
+package com.jesus.springboot.app.cafeteria.repaso_deportes.repositories;
+
+import com.jesus.springboot.app.cafeteria.repaso_deportes.exceptions.IdDeporteInvalidoException;
+import com.jesus.springboot.app.cafeteria.repaso_deportes.models.Deporte;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import org.springframework.stereotype.Repository;
+import tools.jackson.databind.ObjectMapper;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+@Repository
+public class DeporteRepositoryJsonImpl implements DeporteRepository {
+
+    private ArrayList<Deporte> deportes;
+
+    @Override
+    public List<Deporte> findAll() {
+        if (deportes == null){
+            Resource resource = new ClassPathResource("/json/deportes.json");
+            ObjectMapper objectMapper = new ObjectMapper();
+
+            try {
+                deportes = new ArrayList<>(Arrays.asList(objectMapper.readValue(resource.getInputStream(), Deporte[].class)));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+
+        }
+
+        return deportes;
+    }
+
+    @Override
+    public Deporte findById(int id) {
+        for (Deporte d : findAll()){
+            if (d.getIdDeporte() == id){
+                return d;
+            }
+        }
+        throw new IdDeporteInvalidoException("id del deporte invalido");
+    }
+}

@@ -2,20 +2,18 @@ package com.jesus.springboot.app.cafeteria.repaso_deportes.repositories;
 
 import com.jesus.springboot.app.cafeteria.repaso_deportes.exceptions.IdPersonaInvalidoException;
 import com.jesus.springboot.app.cafeteria.repaso_deportes.models.Persona;
-import org.apache.catalina.webresources.FileResource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Repository;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 @Repository
-public class PersonaRepositoryJSONImpl implements PersonaRepository{
+public class PersonaRepositoryJsonImpl implements PersonaRepository{
 
     private ArrayList<Persona> personas;
 

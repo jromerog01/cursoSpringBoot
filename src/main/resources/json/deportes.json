@@ -1,0 +1,12 @@
+[
+  {
+    "idDeporte": 1,
+    "nombre": "Futbol",
+    "institucion": "Lagartijero"
+  },
+  {
+    "idDeporte": 2,
+    "nombre": "Box",
+    "institucion": "Ex-Reposo de Atletas"
+  }
+]
