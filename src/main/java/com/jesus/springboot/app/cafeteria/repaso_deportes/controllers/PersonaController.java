@@ -6,6 +6,7 @@ import com.jesus.springboot.app.cafeteria.repaso_deportes.services.PersonaServic
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -34,4 +35,36 @@ public class PersonaController {
     public Persona addPersona(@RequestBody Persona persona){
         return service.addPersona(persona);
     }
+
+    @GetMapping("/update/facultad/{idPersona}/{facultad}")
+    public Persona updateFacultad (@PathVariable int idPersona, @PathVariable String facultad){
+        return service.updateFacultad(idPersona, facultad);
+    }
+
+    @PutMapping("/update/deporte/{idPersona}/{idDeporte}")
+    public Persona updateDeporte (@PathVariable int idPersona, @PathVariable int idDeporte){
+        return service.updateDeporte(idPersona, idDeporte);
+    }
+
+    @PutMapping("/delete/{idPersona}")
+    public Persona deletePersona(@PathVariable int idPersona) {
+        return service.deletePersona(idPersona);
+    }
+
+
+    @GetMapping("/filter/deporte/{idDeporte}")
+    public List<PersonaDTO> filterByDeporte(@PathVariable int idDeporte){
+        return service.filterByDeporte(idDeporte);
+    }
+
+    @GetMapping("/filter/facultad/{facultad}")
+    public List<Persona> filterByFacultad(@PathVariable String facultad){
+        return service.filterByFacultad(facultad);
+    }
+
+    @GetMapping("/filter/deporte/0")
+    public List<Persona> filterBySinDeporte(){
+        return service.filterBySinDeporte();
+    }
+
 }

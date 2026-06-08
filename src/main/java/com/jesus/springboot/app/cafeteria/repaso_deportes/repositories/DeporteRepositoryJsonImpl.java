@@ -36,8 +36,9 @@ public class DeporteRepositoryJsonImpl implements DeporteRepository {
 
     @Override
     public Deporte findById(int id) {
+        findAll();
         if (id == 0){
-            return deportes.get(0);
+            return findById(99);
         }
 
         for (Deporte d : findAll()){
@@ -45,12 +46,36 @@ public class DeporteRepositoryJsonImpl implements DeporteRepository {
                 return d;
             }
         }
-        throw new IdDeporteInvalidoException("id del deporte invalido");
+        throw new IdDeporteInvalidoException("id del deporte invalido xd");
     }
 
     @Override
     public Deporte addDeporte(Deporte deporte) {
+        findAll();
         deportes.add(deporte);
         return deporte;
+    }
+
+    @Override
+    public Deporte updateInstitucion(int idDeporte, String institucion) {
+        findAll();
+        for (Deporte d : deportes){
+            if (d.getIdDeporte() == idDeporte){
+                d.setInstitucion(institucion);
+                return d;
+            }
+        }
+        throw new IdDeporteInvalidoException("Tu idDeporte no existe");
+    }
+
+    @Override
+    public Deporte deleteDeporte(int idDeporte) {
+        for (Deporte d : deportes){
+            if (d.getIdDeporte() == idDeporte){
+                deportes.remove(d);
+                return d;
+            }
+        }
+        throw new IdDeporteInvalidoException("No existe el depote que quieres eliminar");
     }
 }

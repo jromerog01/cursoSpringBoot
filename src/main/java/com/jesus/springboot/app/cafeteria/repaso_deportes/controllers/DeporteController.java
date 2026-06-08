@@ -29,5 +29,15 @@ public class DeporteController {
         return service.addDeporte(deporte);
     }
 
+    @PutMapping("/update/{idDeporte}/{institucion}")
+    public Deporte updateInstitucion(@PathVariable int idDeporte, @PathVariable String institucion){
+        return service.updateInstitucion(idDeporte, institucion);
+    }
+
+    @DeleteMapping("/delete/{idDeporte}")
+    public Deporte deleteDeporte(@PathVariable int idDeporte){
+        return service.deleteDeporte(idDeporte);
+
+    }
 
 }

@@ -8,5 +8,10 @@
     "idDeporte": 2,
     "nombre": "Box",
     "institucion": "Ex-Reposo de Atletas"
+  },
+  {
+    "idDeporte": 99,
+    "nombre": "Invalido",
+    "institucion": "Invalido"
   }
 ]

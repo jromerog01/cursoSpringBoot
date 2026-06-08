@@ -33,6 +33,8 @@ public class PersonaServiceImpl implements PersonaService {
     }
 
     public void mapearPersonaDeporte(){
+        findAll();
+        personasMapeadas.clear();
         for (Persona p : findAll()){
             Deporte deporte = deporteRepository.findById(p.getIdDeporte());
 
@@ -53,5 +55,49 @@ public class PersonaServiceImpl implements PersonaService {
     @Override
     public Persona addPersona(Persona persona) {
         return repository.addPersona(persona);
+    }
+
+    @Override
+    public Persona updateFacultad(int idPersona, String facultad) {
+        return repository.updateFacultad(idPersona, facultad);
+    }
+
+    @Override
+    public Persona updateDeporte(int idPersona, int idDeporte) {
+        return repository.updateDeporte(idPersona, idDeporte);
+    }
+
+    @Override
+    public Persona deletePersona(int idPersona) {
+        return repository.deletePersona(idPersona);
+    }
+
+    @Override
+    public List<PersonaDTO> filterByDeporte(int idDeporte) {
+        findAll();
+        ArrayList<Persona> personas = (ArrayList<Persona>) repository.filterByDeporte(idDeporte);
+        ArrayList<PersonaDTO> mapeadas = new ArrayList<>();
+        Deporte deporte = deporteRepository.findById(idDeporte);
+
+        for (Persona p : personas){
+            mapeadas.add(new PersonaDTO(
+                    p.getNombre() + " " + p.getApellido(),
+                    p.getFacultad(),
+                    deporte.getNombre(),
+                    deporte.getInstitucion()
+            ));
+        }
+        return mapeadas;
+
+    }
+
+    @Override
+    public List<Persona> filterByFacultad(String facultad) {
+        return repository.filterByFacultad(facultad);
+    }
+
+    @Override
+    public List<Persona> filterBySinDeporte() {
+        return repository.filterBySinDeporte();
     }
 }
