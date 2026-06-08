@@ -8,5 +8,6 @@ public interface DeporteService {
 
     public List<Deporte> findAll();
     public Deporte findById(int id);
+    public Deporte addDeporte(Deporte deporte);
 
-}
+    }

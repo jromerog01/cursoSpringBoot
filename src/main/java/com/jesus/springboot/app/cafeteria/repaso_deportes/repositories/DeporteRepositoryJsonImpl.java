@@ -36,11 +36,21 @@ public class DeporteRepositoryJsonImpl implements DeporteRepository {
 
     @Override
     public Deporte findById(int id) {
+        if (id == 0){
+            return deportes.get(0);
+        }
+
         for (Deporte d : findAll()){
             if (d.getIdDeporte() == id){
                 return d;
             }
         }
         throw new IdDeporteInvalidoException("id del deporte invalido");
+    }
+
+    @Override
+    public Deporte addDeporte(Deporte deporte) {
+        deportes.add(deporte);
+        return deporte;
     }
 }

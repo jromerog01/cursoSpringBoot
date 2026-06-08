@@ -3,10 +3,7 @@ package com.jesus.springboot.app.cafeteria.repaso_deportes.controllers;
 import com.jesus.springboot.app.cafeteria.repaso_deportes.models.Deporte;
 import com.jesus.springboot.app.cafeteria.repaso_deportes.services.DeporteService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -26,5 +23,11 @@ public class DeporteController {
     public Deporte findById(@PathVariable int id){
         return service.findById(id);
     }
+
+    @PostMapping("/add")
+    public Deporte addDeporte(@RequestBody Deporte deporte){
+        return service.addDeporte(deporte);
+    }
+
 
 }

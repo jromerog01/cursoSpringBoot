@@ -1,12 +1,10 @@
 package com.jesus.springboot.app.cafeteria.repaso_deportes.controllers;
 
 import com.jesus.springboot.app.cafeteria.repaso_deportes.models.Persona;
+import com.jesus.springboot.app.cafeteria.repaso_deportes.models.PersonaDTO;
 import com.jesus.springboot.app.cafeteria.repaso_deportes.services.PersonaService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,4 +25,13 @@ public class PersonaController {
         return service.findById(id);
     }
 
+    @GetMapping("/mapeadas")
+    public List<PersonaDTO> mapeadas(){
+        return service.getMapeados();
+    }
+
+    @PostMapping("/add")
+    public Persona addPersona(@RequestBody Persona persona){
+        return service.addPersona(persona);
+    }
 }

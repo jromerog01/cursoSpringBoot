@@ -9,7 +9,7 @@
   },
   {
     "idPersona": 2,
-    "idDeporte": 0,
+    "idDeporte": 2,
     "nombre": "Angel",
     "apellido": "Escobar",
     "edad": 21,

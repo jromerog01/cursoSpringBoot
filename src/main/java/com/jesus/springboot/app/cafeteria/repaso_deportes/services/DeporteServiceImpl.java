@@ -22,4 +22,9 @@ public class DeporteServiceImpl implements DeporteService {
     public Deporte findById(int id) {
         return repository.findById(id);
     }
+
+    @Override
+    public Deporte addDeporte(Deporte deporte) {
+        return repository.addDeporte(deporte);
+    }
 }

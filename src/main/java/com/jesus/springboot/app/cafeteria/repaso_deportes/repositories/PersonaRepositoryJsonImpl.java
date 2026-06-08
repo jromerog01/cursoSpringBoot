@@ -43,5 +43,9 @@ public class PersonaRepositoryJsonImpl implements PersonaRepository{
         throw new IdPersonaInvalidoException("El id ingresado es invalido");
     }
 
-
+    @Override
+    public Persona addPersona(Persona persona) {
+        personas.add(persona);
+        return persona;
+    }
 }

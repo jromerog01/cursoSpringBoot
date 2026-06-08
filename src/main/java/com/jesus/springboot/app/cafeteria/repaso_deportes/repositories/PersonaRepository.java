@@ -8,5 +8,5 @@ public interface PersonaRepository {
 
     public List<Persona> findAll();
     public Persona findById(int id);
-
+    public Persona addPersona(Persona persona);
 }
