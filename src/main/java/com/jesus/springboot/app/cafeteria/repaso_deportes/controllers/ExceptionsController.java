@@ -18,7 +18,7 @@ public class ExceptionsController{
         Map<String, Object> mapita = new HashMap<>();
         mapita.put("Date", new Date());
         mapita.put("Message", ex.getMessage());
-        mapita.put("Advice", "Deja de hacer tus mamadas xd");
+        mapita.put("Advice", "El ID que ingresaste para persona no existe, es invalido");
 
         return mapita;
     }
@@ -28,7 +28,9 @@ public class ExceptionsController{
         Map<String, Object> mapita = new HashMap<>();
         mapita.put("Date", new Date());
         mapita.put("Message", ex.getMessage());
-        mapita.put("Advice", "Deja de hacer tus mamadas xd");
+        mapita.put("Advice", "El ID que ingresaste para deporte no existe, es invalido");
+//        mapita.put("Code", Htt);
+
 
         return mapita;
     }

@@ -8,9 +8,7 @@ import org.springframework.stereotype.Repository;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 @Repository
 public class DeporteRepositoryJsonImpl implements DeporteRepository {
@@ -36,7 +34,6 @@ public class DeporteRepositoryJsonImpl implements DeporteRepository {
 
     @Override
     public Deporte findById(int id) {
-        findAll();
         if (id == 0){
             return findById(99);
         }
@@ -51,14 +48,12 @@ public class DeporteRepositoryJsonImpl implements DeporteRepository {
 
     @Override
     public Deporte addDeporte(Deporte deporte) {
-        findAll();
         deportes.add(deporte);
         return deporte;
     }
 
     @Override
     public Deporte updateInstitucion(int idDeporte, String institucion) {
-        findAll();
         for (Deporte d : deportes){
             if (d.getIdDeporte() == idDeporte){
                 d.setInstitucion(institucion);
@@ -77,5 +72,17 @@ public class DeporteRepositoryJsonImpl implements DeporteRepository {
             }
         }
         throw new IdDeporteInvalidoException("No existe el depote que quieres eliminar");
+    }
+
+    @Override
+    public Set<Integer> deportesValidos(){
+        Set<Integer> validos = new HashSet<>();
+
+        for (Deporte d : deportes){
+            validos.add(d.getIdDeporte());
+        }
+
+        return validos;
+
     }
 }

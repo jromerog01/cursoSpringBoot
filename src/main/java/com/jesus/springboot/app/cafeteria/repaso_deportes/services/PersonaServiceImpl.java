@@ -1,5 +1,6 @@
 package com.jesus.springboot.app.cafeteria.repaso_deportes.services;
 
+import com.jesus.springboot.app.cafeteria.repaso_deportes.exceptions.IdDeporteInvalidoException;
 import com.jesus.springboot.app.cafeteria.repaso_deportes.models.Deporte;
 import com.jesus.springboot.app.cafeteria.repaso_deportes.models.Persona;
 import com.jesus.springboot.app.cafeteria.repaso_deportes.models.PersonaDTO;
@@ -33,7 +34,6 @@ public class PersonaServiceImpl implements PersonaService {
     }
 
     public void mapearPersonaDeporte(){
-        findAll();
         personasMapeadas.clear();
         for (Persona p : findAll()){
             Deporte deporte = deporteRepository.findById(p.getIdDeporte());
@@ -64,7 +64,14 @@ public class PersonaServiceImpl implements PersonaService {
 
     @Override
     public Persona updateDeporte(int idPersona, int idDeporte) {
-        return repository.updateDeporte(idPersona, idDeporte);
+        if (idDeporte == 0){
+            return repository.updateDeporte(idPersona, 0);
+        }
+
+        if (deporteRepository.deportesValidos().contains(idDeporte)){
+            return repository.updateDeporte(idPersona, idDeporte);
+        }
+        throw new IdDeporteInvalidoException("El deporte ingresado no existe, no es posible actualizarlo");
     }
 
     @Override
@@ -74,7 +81,6 @@ public class PersonaServiceImpl implements PersonaService {
 
     @Override
     public List<PersonaDTO> filterByDeporte(int idDeporte) {
-        findAll();
         ArrayList<Persona> personas = (ArrayList<Persona>) repository.filterByDeporte(idDeporte);
         ArrayList<PersonaDTO> mapeadas = new ArrayList<>();
         Deporte deporte = deporteRepository.findById(idDeporte);

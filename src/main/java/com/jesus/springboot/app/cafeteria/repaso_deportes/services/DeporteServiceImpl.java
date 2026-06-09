@@ -43,7 +43,8 @@ public class DeporteServiceImpl implements DeporteService {
     public Deporte deleteDeporte(int idDeporte) {
         personaRepository.findAll();
         findAll();
-        ArrayList<Persona> personas = (ArrayList<Persona>) personaRepository.filterByDeporte(idDeporte);
+
+        List<Persona> personas = personaRepository.filterByDeporte(idDeporte);
         Deporte deporte = findById(idDeporte);
 
         if (!personas.isEmpty()){
@@ -55,6 +56,7 @@ public class DeporteServiceImpl implements DeporteService {
         }
         repository.deleteDeporte(idDeporte);
         return deporte;
-
     }
+
+
 }
