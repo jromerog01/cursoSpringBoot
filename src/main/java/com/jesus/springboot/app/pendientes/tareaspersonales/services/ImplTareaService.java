@@ -5,11 +5,11 @@ import com.jesus.springboot.app.pendientes.tareaspersonales.entities.Prioridad;
 import com.jesus.springboot.app.pendientes.tareaspersonales.entities.Tarea;
 import com.jesus.springboot.app.pendientes.tareaspersonales.exceptions.IdTareaInvalido;
 import com.jesus.springboot.app.pendientes.tareaspersonales.repositories.TareaRepository;
-import io.micrometer.observation.annotation.ObservationKeyValue;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -97,5 +97,32 @@ public class ImplTareaService implements TareaService{
     @Transactional
     public List<Tarea> findByPrioridad(Prioridad prioridad) {
         return repository.findByPrioridad(prioridad);
+    }
+
+    @Override
+    @Transactional
+    public List<Tarea> findByNombreLike(String nombre) {
+        return repository.findByNombreContaining(nombre);
+    }
+
+    @Override
+    public List<Tarea> findByProximas() {
+
+        LocalDateTime ahora = LocalDateTime.now();
+        LocalDateTime en7dias = ahora.plusDays(7L);
+
+        return repository.findByProximas(ahora, en7dias);
+    }
+
+
+    @Override
+    public List<Tarea> findByVencidas() {
+        LocalDateTime ahora = LocalDateTime.now();
+        return repository.findByVencidas(ahora);
+    }
+
+    @Override
+    public List<Tarea> findAllOrderByFechaLimite() {
+        return repository.findAllOrderByFechaLimite();
     }
 }

@@ -66,4 +66,26 @@ public class TareaController {
         return service.findByPrioridad(prioridad);
     }
 
+    @GetMapping("/findByNombre/{findByNombre}")
+    public List<Tarea> findByNombreLike(@PathVariable String findByNombre){
+        return service.findByNombreLike(findByNombre);
+    }
+
+    @GetMapping("/proximas")
+    public List<Tarea> findByProximas(){
+        return service.findByProximas();
+    }
+
+    @GetMapping("/vencidas")
+    public List<Tarea> findByVencidas(){
+        return service.findByVencidas();
+    }
+
+    @GetMapping("/descOrder")
+    public List<Tarea> descOrder(){
+        return service.findAllOrderByFechaLimite();
+    }
+
+
+
 }

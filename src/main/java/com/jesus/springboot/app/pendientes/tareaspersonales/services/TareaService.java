@@ -4,6 +4,7 @@ import com.jesus.springboot.app.pendientes.tareaspersonales.entities.Estado;
 import com.jesus.springboot.app.pendientes.tareaspersonales.entities.Prioridad;
 import com.jesus.springboot.app.pendientes.tareaspersonales.entities.Tarea;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface TareaService {
@@ -18,6 +19,12 @@ public interface TareaService {
     int updatePriodidadTarea(int id, Prioridad prioridad);
     List<Tarea> filterByEstado(Estado estado);
     List<Tarea> findByPrioridad(Prioridad prioridad);
+    List<Tarea> findByNombreLike(String nombre);
+    List<Tarea> findByProximas();
+    List<Tarea> findByVencidas();
+    List<Tarea> findAllOrderByFechaLimite();
+
+
 
 
 

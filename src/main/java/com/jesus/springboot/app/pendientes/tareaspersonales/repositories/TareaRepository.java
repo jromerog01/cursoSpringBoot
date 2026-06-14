@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface TareaRepository extends CrudRepository<Tarea, Integer> {
@@ -27,5 +28,15 @@ public interface TareaRepository extends CrudRepository<Tarea, Integer> {
 
     List<Tarea> findByPrioridad(Prioridad prioridad);
 
+    List<Tarea> findByNombreContaining(String nombre);
+
+    @Query("select t from Tarea t where t.fechaLimite >= :inicio and t.fechaLimite <= :fin and t.estado = NO_COMPLETADO")
+    List<Tarea> findByProximas(LocalDateTime inicio, LocalDateTime fin);
+
+    @Query("select t from Tarea t where t.fechaLimite < :corte and t.estado = NO_COMPLETADO")
+    List<Tarea> findByVencidas(LocalDateTime corte);
+
+    @Query("select t from Tarea t where t.fechaLimite > current timestamp and t.estado = NO_COMPLETADO order by t.fechaLimite asc")
+    List<Tarea> findAllOrderByFechaLimite();
 
 }
