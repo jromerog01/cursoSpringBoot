@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "nombre": "Ana Martínez",
+    "email": "ana.martinez@correo.com"
+  },
+  {
+    "id": 2,
+    "nombre": "Luis Hernández",
+    "email": "luis.hernandez@correo.com"
+  },
+  {
+    "id": 3,
+    "nombre": "María López",
+    "email": "maria.lopez@correo.com"
+  },
+  {
+    "id": 4,
+    "nombre": "Carlos Ramírez",
+    "email": "carlos.ramirez@correo.com"
+  },
+  {
+    "id": 5,
+    "nombre": "Fernanda Gómez",
+    "email": "fernanda.gomez@correo.com"
+  }
+]
