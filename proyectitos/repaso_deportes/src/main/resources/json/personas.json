@@ -1,0 +1,18 @@
+[
+  {
+    "idPersona": 1,
+    "idDeporte": 0,
+    "nombre": "Jesus",
+    "apellido": "Romero",
+    "edad": 20,
+    "facultad": "Ciencias"
+  },
+  {
+    "idPersona": 2,
+    "idDeporte": 2,
+    "nombre": "Angel",
+    "apellido": "Escobar",
+    "edad": 21,
+    "facultad": "Ingenieria"
+  }
+]
