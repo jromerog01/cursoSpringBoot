@@ -1,5 +1,6 @@
 package com.jesus.springboot.app.relaciones.prestamosbibliotecajpa.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -19,8 +20,9 @@ public class Cuenta {
     private String email;
     private String password;
 
-    @OneToOne
+    @OneToOne(orphanRemoval = true)
     @JoinColumn(name = "persona_id")
+    @JsonIgnoreProperties("cuenta")
     private Persona persona;
 
     public Cuenta(String username, String email, String password, Persona persona) {
@@ -74,10 +76,25 @@ public class Cuenta {
     }
 
     public LocalDate getFechaCreacion(){
-        return embeddings.getFechaCreacion();
+        return embeddings != null ? embeddings.getFechaCreacion() : null;
     }
 
     public void setFechaCreacion(LocalDate fechaCreacion){
-        this.embeddings.setFechaCreacion(fechaCreacion);
+        getOrCreateEmbeddings().setFechaCreacion(fechaCreacion);
+    }
+
+    @PrePersist
+    private void inicializarEmbeddings() {
+        Embeddings embeddings = getOrCreateEmbeddings();
+        if (embeddings.getFechaCreacion() == null) {
+            embeddings.guardarFechaCreacion();
+        }
+    }
+
+    private Embeddings getOrCreateEmbeddings() {
+        if (embeddings == null) {
+            embeddings = new Embeddings();
+        }
+        return embeddings;
     }
 }

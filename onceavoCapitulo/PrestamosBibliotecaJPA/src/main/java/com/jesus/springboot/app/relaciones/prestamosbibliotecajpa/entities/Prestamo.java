@@ -26,10 +26,9 @@ public class Prestamo {
     @Column(name = "fecha_inicio_prestamo")
     private LocalDate fechaInicioPrestamo;
 
-    public Prestamo(Cuenta cuenta, Libro libro, LocalDate fechaInicioPrestamo) {
+    public Prestamo(Cuenta cuenta, Libro libro) {
         this.cuenta = cuenta;
         this.libro = libro;
-        this.fechaInicioPrestamo = fechaInicioPrestamo;
     }
 
     public Prestamo() {
@@ -68,10 +67,26 @@ public class Prestamo {
     }
 
     public LocalDate getFechaCreacion(){
-        return embeddings.getFechaCreacion();
+        return embeddings != null ? embeddings.getFechaCreacion() : null;
     }
 
     public void setFechaCreacion(LocalDate fechaCreacion){
-        this.embeddings.setFechaCreacion(fechaCreacion);
+        getOrCreateEmbeddings().setFechaCreacion(fechaCreacion);
+    }
+
+    @PrePersist
+    @PreUpdate
+    private void inicializarEmbeddings() {
+        Embeddings embeddings = getOrCreateEmbeddings();
+        if (embeddings.getFechaCreacion() == null) {
+            embeddings.guardarFechaCreacion();
+        }
+    }
+
+    private Embeddings getOrCreateEmbeddings() {
+        if (embeddings == null) {
+            embeddings = new Embeddings();
+        }
+        return embeddings;
     }
 }

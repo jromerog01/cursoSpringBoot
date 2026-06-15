@@ -1,5 +1,6 @@
 package com.jesus.springboot.app.relaciones.prestamosbibliotecajpa.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 @Entity
@@ -12,11 +13,11 @@ public class Persona {
 
     private String nombre;
     private String apellido;
-    private Sexo sexo;
-    private int edad;
 
-    @OneToOne(mappedBy = "persona")
-    private Cuenta cuenta;
+    @Enumerated(EnumType.STRING)
+    private Sexo sexo;
+
+    private int edad;
 
     public Persona(String nombre, String apellido, Sexo sexo, int edad) {
         this.nombre = nombre;
@@ -67,4 +68,5 @@ public class Persona {
     public void setEdad(int edad) {
         this.edad = edad;
     }
+
 }

@@ -1,7 +1,6 @@
 package com.jesus.springboot.app.relaciones.prestamosbibliotecajpa.entities;
 
 import jakarta.persistence.Embeddable;
-import jakarta.persistence.PrePersist;
 
 import java.time.LocalDate;
 
@@ -18,7 +17,6 @@ public class Embeddings {
         this.fechaCreacion = fechaCreacion;
     }
 
-    @PrePersist
     public void guardarFechaCreacion(){
         this.fechaCreacion = LocalDate.now();
     }
