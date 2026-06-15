@@ -48,6 +48,7 @@ public class Tarea {
     }
 
     public Tarea() {
+
     }
 
     public int getIdTarea() {
