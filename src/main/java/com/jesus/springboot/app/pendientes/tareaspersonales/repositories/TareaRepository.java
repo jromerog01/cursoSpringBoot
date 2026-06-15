@@ -39,4 +39,6 @@ public interface TareaRepository extends CrudRepository<Tarea, Integer> {
     @Query("select t from Tarea t where t.fechaLimite > current timestamp and t.estado = NO_COMPLETADO order by t.fechaLimite asc")
     List<Tarea> findAllOrderByFechaLimite();
 
+
+
 }

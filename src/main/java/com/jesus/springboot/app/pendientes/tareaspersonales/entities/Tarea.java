@@ -10,6 +10,9 @@ import java.time.LocalDateTime;
 @Table(name = "tareas")
 public class Tarea {
 
+    @Embedded
+    private EmbeddableAtr embeddable = new EmbeddableAtr();
+
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private int idTarea;
@@ -19,7 +22,6 @@ public class Tarea {
 
     private String descripcion;
 
-    private LocalDateTime fechaCreacion;
 
     @Column(nullable = false)
     private LocalDateTime fechaLimite;
@@ -42,7 +44,7 @@ public class Tarea {
 
     @PrePersist
     public void crear(){
-        this.fechaCreacion = LocalDateTime.now();
+        this.embeddable.setFechaCreacion(LocalDateTime.now());
     }
 
     public Tarea() {
@@ -86,14 +88,6 @@ public class Tarea {
 
     public void setPrioridad(Prioridad prioridad) {
         this.prioridad = prioridad;
-    }
-
-    public LocalDateTime getFechaCreacion() {
-        return fechaCreacion;
-    }
-
-    public void setFechaCreacion(LocalDateTime fechaCreacion) {
-        this.fechaCreacion = fechaCreacion;
     }
 
     public LocalDateTime getFechaLimite() {
