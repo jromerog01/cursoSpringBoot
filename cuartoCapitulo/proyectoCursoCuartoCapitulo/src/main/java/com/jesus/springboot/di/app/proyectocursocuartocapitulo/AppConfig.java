@@ -5,6 +5,7 @@ import com.jesus.springboot.di.app.proyectocursocuartocapitulo.models.Item;
 import com.jesus.springboot.di.app.proyectocursocuartocapitulo.models.Product;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.stereotype.Component;
 

@@ -2,7 +2,6 @@ package com.jesus.springboot.app.prestamos.prestamosequipocomputo.controllers;
 
 import com.jesus.springboot.app.prestamos.prestamosequipocomputo.models.Prestamo;
 import com.jesus.springboot.app.prestamos.prestamosequipocomputo.models.PrestamoDTO;
-import com.jesus.springboot.app.prestamos.prestamosequipocomputo.services.ImplPrestamoService;
 import com.jesus.springboot.app.prestamos.prestamosequipocomputo.services.PrestamoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +22,7 @@ public class PrestamoController {
     }
 
     @GetMapping("/{id}")
-    public PrestamoDTO findById(@PathVariable int id){
+    public PrestamoDTO findById(@PathVariable int id) {
         return service.findById(id);
     }
 

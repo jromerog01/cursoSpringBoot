@@ -1,10 +1,12 @@
 package com.jesus.springboot.di.app.proyectocursocuartocapitulo.models;
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -19,7 +21,20 @@ public class Invoice {
 
     @Autowired
     @Qualifier("comprasRopa")
-    private ArrayList<Item> list;
+    private ArrayList<Item> items;
+
+    public Invoice(){
+
+    }
+
+    @PostConstruct
+    public void changeList(){
+        ArrayList<Item> nueva = new ArrayList<>();
+        nueva.add(new Item(new Product("Platillas", 333), 13));
+
+        this.items = nueva;
+    }
+
 
     public Client getClient() {
         return client;
@@ -37,21 +52,23 @@ public class Invoice {
         this.description = description;
     }
 
-    public ArrayList<Item> getList() {
-        return list;
+    public ArrayList<Item> getItems() {
+        return items;
     }
 
-    public void setList(ArrayList<Item> list) {
-        this.list = list;
+    public void setItems(ArrayList<Item> items) {
+        this.items = items;
     }
 
-    public int getFinal(){
-        int suma = 0;
+    public int getTotalFinal(){
+        int totalFinal = 0;
 
-        for (Item x : list){
-            suma += x.getTotal();
+        for (Item x : items){
+            totalFinal += x.getTotal();
         }
-
-        return suma;
+        return totalFinal;
     }
+
+
+
 }
